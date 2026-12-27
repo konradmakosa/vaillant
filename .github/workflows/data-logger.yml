@@ -36,6 +36,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # queued runs must see the latest CSV (default checks out the SHA from trigger time → stale → duplicate row → rebase conflict)
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
